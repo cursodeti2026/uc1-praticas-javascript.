@@ -9,16 +9,49 @@ class Produto {
     this.#estoque = estoque;
   }
 
-  getNome() { return this.#nome; }
-  getPreco() { return this.#preco; }
-  getEstoque() { return this.#estoque; }
-  setEstoque(qtd) { this.#estoque = qtd; }
+  getNome() {
+    return this.#nome;
+  }
+
+  getEstoque() {
+    return this.#estoque;
+  }
+
+  setEstoque(novoEstoque) {
+    this.#estoque = novoEstoque;
+  }
 
   exibirInfo() {
-    return `${this.#nome} | Preço: R$ ${this.#preco}` +
-      ` | Estoque: ${this.#estoque}`;
+    return `${this.#nome} | Preço: R$ ${this.#preco} | Estoque: ${this.#estoque}`;
   }
 }
+
+class Eletronico extends Produto {
+  #garantiaMeses;
+
+  constructor(nome, preco, estoque, garantiaMeses) {
+    super(nome, preco, estoque);
+    this.#garantiaMeses = garantiaMeses;
+  }
+
+  exibirInfo() {
+    return `${super.exibirInfo()} | Garantia: ${this.#garantiaMeses} meses`;
+  }
+}
+
+class Acessorio extends Produto {
+  #categoria;
+
+  constructor(nome, preco, estoque, categoria) {
+    super(nome, preco, estoque);
+    this.#categoria = categoria;
+  }
+
+  exibirInfo() {
+    return `${super.exibirInfo()} | Categoria: ${this.#categoria}`;
+  }
+}
+
 const produtos = [
   new Eletronico('Notebook', 3500, 5, 24),
   new Eletronico('Monitor', 1200, 8, 12),
@@ -28,7 +61,7 @@ const produtos = [
 
 produtos.forEach(p => console.log(p.exibirInfo()));
 
-const busca = produtos.find(p => p.getNome() === 'Nonitor');
+const busca = produtos.find(p => p.getNome() === 'Monitor');
 console.log(busca.exibirInfo());
 
 busca.setEstoque(15);
