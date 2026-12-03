@@ -11,7 +11,6 @@ async function main() {
     const idadeTexto = await rl.question('Idade: '); 
     const quantidadeTexto = await rl.question('Quantidade (1 a 5): ');
     const associado = (await rl.question('Associado (sim/não): ')).trim().toLowerCase(); 
-resposta.
     const cupom = (await rl.question('Cupom (sim/não): ')).trim().toLowerCase();
     const opcao = Number(opcaoTexto); 
     const idade = Number(idadeTexto); 
@@ -78,7 +77,7 @@ idade.
     console.log('Total a pagar: R$', total.toFixed(2)); 
     console.log(mensagem); 
     if (limiteAplicado) { 
-      console.log('Desconto máximo aplicado'
+      console.log('Desconto máximo aplicado');
     } 
   } finally {
    rl.close();
