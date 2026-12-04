@@ -1,0 +1,8 @@
+body { /* Define a aparência geral */
+ font-family: Arial, sans-serif; /* Escolhe a fonte */
+ margin: 30px; /* Cria espaço nas bordas */
+ background: #eef5fa; /* Define o fundo */
+} /* Fecha a regra */
+button { /* Define a aparência do botão */
+ padding: 8px; /* Aumenta a área interna */
+} /* Fecha a regra */
